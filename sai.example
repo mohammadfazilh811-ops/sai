@@ -1,0 +1,23 @@
+# Blissful Abodes Hotel Booking - Non-Secret Configuration
+# NEVER put AWS_ACCESS_KEY_ID or AWS_SECRET_ACCESS_KEY in this file or in source code.
+# On Amazon EC2, attach the IAM Instance Profile (see iam_policy.json) so Boto3
+# authenticates automatically through the default credential provider chain.
+
+# Mode: "auto" (uses AWS if reachable and configured, else local demo mode),
+#       "aws"  (enforces real DynamoDB + SNS), or
+#       "local" (always uses instance/demo_data.json + simulated SNS)
+APP_MODE=auto
+
+# Non-secret AWS configuration
+AWS_REGION=us-east-1
+ROOMS_TABLE=BlissfulRooms
+BOOKINGS_TABLE=BlissfulBookings
+USERS_TABLE=BlissfulUsers
+NOTIFICATIONS_TABLE=BlissfulNotifications
+SNS_TOPIC_ARN=arn:aws:sns:us-east-1:123456789012:blissful-abodes-notifications
+
+# Flask runtime settings (set a strong random SECRET_KEY in production)
+SECRET_KEY=replace-with-a-random-64-char-hex-string-in-production
+PORT=5000
+FLASK_DEBUG=0
+SESSION_COOKIE_SECURE=0

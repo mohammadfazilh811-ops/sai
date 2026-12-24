@@ -1,0 +1,26 @@
+# Python & Virtual Environment
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+dist/
+build/
+
+# Environment & Secrets
+.env
+.env.local
+*.pem
+*.key
+
+# Local Instance Data (auto-generated on first run)
+instance/.secret_key
+instance/demo_data.json.tmp
+
+# IDE & OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+*.log

@@ -1,0 +1,41 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "BlissfulAbodesDynamoDBTableAccess",
+      "Effect": "Allow",
+      "Action": [
+        "dynamodb:DescribeTable",
+        "dynamodb:GetItem",
+        "dynamodb:PutItem",
+        "dynamodb:UpdateItem",
+        "dynamodb:DeleteItem",
+        "dynamodb:Query",
+        "dynamodb:Scan",
+        "dynamodb:BatchGetItem",
+        "dynamodb:BatchWriteItem",
+        "dynamodb:ConditionCheckItem",
+        "dynamodb:TransactWriteItems"
+      ],
+      "Resource": [
+        "arn:aws:dynamodb:us-east-1:ACCOUNT_ID:table/BlissfulRooms",
+        "arn:aws:dynamodb:us-east-1:ACCOUNT_ID:table/BlissfulBookings",
+        "arn:aws:dynamodb:us-east-1:ACCOUNT_ID:table/BlissfulBookings/index/*",
+        "arn:aws:dynamodb:us-east-1:ACCOUNT_ID:table/BlissfulUsers",
+        "arn:aws:dynamodb:us-east-1:ACCOUNT_ID:table/BlissfulUsers/index/*",
+        "arn:aws:dynamodb:us-east-1:ACCOUNT_ID:table/BlissfulNotifications"
+      ]
+    },
+    {
+      "Sid": "BlissfulAbodesSNSPublish",
+      "Effect": "Allow",
+      "Action": [
+        "sns:Publish",
+        "sns:GetTopicAttributes"
+      ],
+      "Resource": [
+        "arn:aws:sns:us-east-1:ACCOUNT_ID:blissful-abodes-notifications"
+      ]
+    }
+  ]
+}
